@@ -22,7 +22,9 @@ Use Todoey to learn:
 </p>
 
 
-4. Deal with reusable identifiers for prototype table cell in code file
+4. Set reusable identifiers for prototype table cell for code file
+  * Table consists of many prototype cells 
+  * While coding, we will use the name of identifiers to use them
 <p align="center">
 <img width="620" alt="reusable_identifier" src="https://user-images.githubusercontent.com/112206446/198570555-2ea0a2f3-fd05-43ef-b7e5-77ae22adb84c.png">
 </p>
