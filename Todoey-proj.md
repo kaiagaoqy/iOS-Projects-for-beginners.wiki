@@ -1,5 +1,6 @@
 Use Todoey to learn:
 1. [Table View Controller](#TableVC)
+2. [Pop up and alert](#Alert)
 
 
 ****
@@ -34,3 +35,9 @@ Use Todoey to learn:
 <img width="305" alt="截屏2022-10-28 上午6 49 07" src="https://user-images.githubusercontent.com/112206446/198572526-3dc8b6bc-d86b-424e-ae63-367f7cb67eff.png">
 <img width="626" alt="截屏2022-10-28 上午7 01 49" src="https://user-images.githubusercontent.com/112206446/198572546-fbf5c906-07fd-4bd2-8647-350d7067796a.png">
 </p>
+
+
+
+## Alert
+-  How to extend a local variable to larger scope?
+> Create a variable with a larger scope to refer to that local variable
