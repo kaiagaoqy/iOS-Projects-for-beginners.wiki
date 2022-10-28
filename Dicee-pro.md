@@ -3,6 +3,7 @@ Use Dicee project to learn:
 1. [How to use SwiftUI](#SwiftUI)
 2. [What is Protocol](#Protocol)
 3. [Delegate design pattern](#DelegateDesignPattern)
+4. [Closure](#Closure)
 
 ****
 ## SwiftUI
@@ -61,3 +62,71 @@ Inheritance is a good strategy, when a close relationship exist in between paren
 - **delegate** variable can always trigger the delegate method, which is a required function of `protocol`, without any knowledge of how the function is implemented specifically.
 - Initiate target `class` **UITextField** in **WeatherVC**
 - Then initiate its **delegate** variable as `self`, which stands for the class **WeatherVC** itself
+
+
+## Closure
+Pass a function as an input or the output of another function in an **anonymous** way, which is similar to `lambda` in JAVA and Python
+
+Closure is a block of code with no name, but that you can pass around freely into other functions or set as a variable
+
+``` swift
+// 1. remove the keyword func and the name of the function
+// 2. replace the left brace with a keyword 'in'
+// 3. move forward the left brace to the beginning
+{ (parameters) -> return type in
+    statements
+}
+
+```
+
+
+### Pass in and return a function as a parameter
+``` swift
+// operation: the closure needs to be a function of type (Int,Int) -> Int
+func calculator (n1: Int, n2: Int, operation:(n1: Int, n2: Int) -> Int) {
+    operation(n1,n2)
+}
+
+func add(n1:Int, n2:Int) -> Int {
+    return n1+n2
+}
+
+// Call calculator 
+calculator(n1:1, n2: 3, operation: add)
+```
+
+### pass functions as closures
+``` swift
+// operation: the closure needs to be a function of type (Int,Int) -> Int
+func calculator (n1: Int, n2: Int, operation:(Int,Int) -> Int)) -> Int {
+    return operation(n1,n2)
+}
+
+// Call calculator 
+calculator(n1:1, n2: 3
+    , operation: {(n1: Int, n2:Int) -> Int in
+    return n1 + n2
+    }
+)
+
+// it can be simplified as follow
+// omit the datatype of input and output
+calculator(n1:1, n2: 3
+    , operation: {(n1, n2) in
+    n1 + n2
+    }
+)
+
+// or
+// return the first parameter add the second parameter
+calculator(n1:1, n2: 3
+    , operation: {$0+$1}
+)
+
+// or
+// omit the name of the closure, and put it as the last parameter
+calculator(n1:1, n2: 3){$0+$1}
+
+```
+### Reference
+[Swift Closure Language Guide](https://docs.swift.org/swift-book/LanguageGuide/Closures.html)
