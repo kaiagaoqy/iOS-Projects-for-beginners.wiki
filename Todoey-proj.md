@@ -39,6 +39,44 @@ Use Todoey to learn:
 <img width="526" alt="截屏2022-10-28 上午7 01 49" src="https://user-images.githubusercontent.com/112206446/198572546-fbf5c906-07fd-4bd2-8647-350d7067796a.png">
 </p>
 
+### Reusing error of Tableview cell 
+Because we use the `dequeueReusableCell`, which means the cell will be moved underneath the table when it is moved off the table from the top.
+
+```swift
+// Create a resuable cell
+        let cell = tableView.dequeueReusableCell(withIdentifier: "ToDoItemCell", for: indexPath)
+```
+
+So, if we linked the property, whether the task is done, to cells, **the reused cell will have the same property as the moved off cell.**
+
+```swift
+    // Mark -- Table View Delegate Method
+    // didSelectRowAt: tell the delegate a row is selected
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        // print(indexPath.row) // 0, 1, 2
+        
+        
+        
+       if tableView.cellForRow(at: indexPath)?.accessoryType == .checkmark // return the table cell at specified indexPath, then set its accessoryType as checked
+       {tableView.cellForRow(at: indexPath)?.accessoryType = .none}
+       else{
+           tableView.cellForRow(at: indexPath)?.accessoryType = .checkmark
+       }
+        
+        
+        tableView.deselectRow(at: indexPath, animated: true) // select then deselect
+        
+    }
+``` 
+
+[check file show reusing error](https://github.com/kaiagaoqy/iOS-Projects/blob/3f6a9d98bf1dfbe21cd682610d8fab19857d1b69/Todoey-iOS13/drafts/TodoListViewController_reuseError.swift)
+
+To solve that problem, we need to combine the "done" property with items themselves instead of cells
+ - Use `class` to store properties
+ - Reload data source to update properties once we select/deselect items
+ - Set Cell's accessory type of `.checkmark \ .none' based on `done` property of each item instead of cells
+
+
 
 
 ## Alert
