@@ -2,6 +2,9 @@ Use Todoey to learn:
 1. [Table View Controller](#TableVC)
 2. [Pop up and alert](#Alert)
 3. [Intro to AppDelegate.swift](#AppDelegate)
+4. [Intro to UserDefaults](#UserDefaults)
+5. [SQLite in Swift](#SQLite)
+6. [Realm in Swift](#Realm)
 
 ****
 ## TableVC
@@ -91,3 +94,27 @@ let myDic = dictionary(forKey:"aDictionary")
 ```swift
 self.defaults.set(self.itemArray, forKey: "TodoListArray") // save key-value pair to user default database
 ```
+
+### The swift Singleton Object
+An object has only ONE COPY cross the entire project
+
+The most common singleton object is a static variable
+``` swift
+static let singletonCar = Car()
+
+let myCar1 = Car() // copy one
+let myCar2 = Car() // copy two
+```
+
+UserDefaults is a singleton object so that we always save data to the same file across all our classes
+```swift
+let defaults = UserDefaults.standard
+```
+
+
+
+## SQLite
+
+
+
+## Realm
