@@ -238,6 +238,15 @@ It is a better way than hard-coded input because it loads up prestored data( wor
 [Pros and Cons of UserDefaults](https://stackoverflow.com/questions/137975/what-are-drawbacks-or-disadvantages-of-singleton-pattern)
 
 ## SQLite
+SQLite is the default container for core data
+
+### Set up Core Data
+<p align="center">
+<img width="704" alt="Core Data" src="https://user-images.githubusercontent.com/112206446/198851978-5c101d5c-0544-4e0a-aa11-d738154976b3.png">
+</p>
+
+### CRUD
+#### Create
 
 
 
