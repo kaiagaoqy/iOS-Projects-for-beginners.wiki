@@ -74,8 +74,38 @@ So, if we linked the property, whether the task is done, to cells, **the reused 
 To solve that problem, we need to combine the "done" property with items themselves instead of cells
  - Use `class` to store properties
  - Reload data source to update properties once we select/deselect items
- - Set Cell's accessory type of `.checkmark \ .none' based on `done` property of each item instead of cells
+ - Set Cell's accessory type of `.checkmark\.none' based on `done` property of each item instead of cells
 
+``` swift
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        // Create a resuable cell
+        let cell = tableView.dequeueReusableCell(withIdentifier: "ToDoItemCell", for: indexPath)
+        
+        let item = itemArray[indexPath.row]
+        cell.textLabel?.text = item.title
+        
+        // Mark -- Terbary Operator
+        // value = condition ? valueIfTrue : valueIfFalse
+        // Render cell's accessory type based on 'done' property of each item
+        cell.accessoryType = item.done ? .checkmark : .none
+
+        return cell
+    }
+    
+    // Mark -- Table View Delegate Method
+    // didSelectRowAt: tell the delegate a row is selected
+    override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        // Change the status once users click the item
+        itemArray[indexPath.row].done = !itemArray[indexPath.row].done
+
+        tableView.reloadData() // reload datasouce to update its "done" property
+        
+        tableView.deselectRow(at: indexPath, animated: true) // select then deselect
+        
+    }
+```
+
+<p color="red">But it will also trigger an error because we are trying to save an array of custom object to UserDefaults, which is forbidden!</p>
 
 
 
@@ -94,7 +124,7 @@ When talking about how to persist data, here are two ways: save data to user def
 Save data to user defaults as a `.plist` file in a format "Key-Type-Value"
 - Attention
  * User defaults is not a database!! It must load ALL DATA synchronically even if you only want to look for any SMALL data
- * It is TOOOO Flexible!!, which means it will be dangerous if we save incorrect data accidentally
+ * It is not Flexible!! and only support very limited cases!!! ( As the example to save custom object mentioned above)
 
 ### How to use User Defaults
 1. Create a shared defaults object in View Controller to link to our user default database
