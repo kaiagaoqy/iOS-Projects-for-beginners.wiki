@@ -1,7 +1,7 @@
 Use Todoey to learn:
 1. [Table View Controller](#TableVC)
 2. [Pop up and alert](#Alert)
-
+3. [Intro to AppDelegate.swift](#AppDelegate)
 
 ****
 ## TableVC
@@ -41,3 +41,53 @@ Use Todoey to learn:
 ## Alert
 -  How to extend a local variable to larger scope?
 > Create a variable with a larger scope to refer to that local variable
+
+
+## AppDelegate
+
+
+****
+When talking about how to persist data, here are two ways: save data to user default database or a self-created database, eg. SQLite, Realm
+
+## UserDefaults
+Save data to user defaults as a `.plist` file in a format "Key-Type-Value"
+- Attention
+ * User defaults is not a database!! It must load ALL DATA synchronically even if you only want to look for any SMALL data
+ * It is TOOOO Flexible!!, which means it will be dangerous if we save incorrect data accidentally
+
+### How to use User Defaults
+1. Create a shared defaults object in View Controller to link to our user default database
+```swift
+let defaults = UserDefaults.standard
+```
+
+2. Load data stored in user default database to an variable in `viewDidLoad()` function once the view is loaded up
+```swift
+override func viewDidLoad() {
+        super.viewDidLoad()
+        // Do any additional setup after loading the view.
+        // Mark -- usage for "as"
+        /**
+         as: Upcasts(向上转型)
+         as!: Mandatory Downcasting(强制类型转换), trigger "runtime" error if fail to converse data type
+         as?: same as "as!", but return nil if fail. optional object if succeed
+         */
+        if let items = defaults.array(forKey: "TodoListArray") as? [String]{
+            itemArray = items
+        }
+    }
+```
+
+- How to grab data from user default db?
+``` swift
+// let v = defaults.DataType(forKey:"name of key")
+defaluts.set(Date(),forKey:"AppLastOPenedByUser" )
+let volume = defaults.float(forKey:"Volume")
+let lastOpenDate = default.object(forKey:"AppLastOPenedByUser")
+let myDic = dictionary(forKey:"aDictionary")
+```
+
+3. Save data to database in a "key-value" format
+```swift
+self.defaults.set(self.itemArray, forKey: "TodoListArray") // save key-value pair to user default database
+```
