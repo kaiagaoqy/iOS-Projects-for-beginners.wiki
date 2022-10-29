@@ -238,7 +238,16 @@ It is a better way than hard-coded input because it loads up prestored data( wor
 [Pros and Cons of UserDefaults](https://stackoverflow.com/questions/137975/what-are-drawbacks-or-disadvantages-of-singleton-pattern)
 
 ## SQLite
-SQLite is the default container for core data
+SQLite is the default persistent container for core data
+
+- Table: Entity
+- columns: Attribute
+- rows: NSmanagedObject defined in Item+CoreDataClass.swift automatically
+<p align="center">
+<img width="504" alt="Core Data vs others" src="https://user-images.githubusercontent.com/112206446/198852886-92091013-d662-4fcd-b09b-44858017ce5f.png">
+<img width="404" alt="Core Data flow" src="https://user-images.githubusercontent.com/112206446/198853097-9b6f55c0-1dbe-40ab-a75f-9f209a194523.png">
+</p>
+
 
 ### Set up Core Data
 <p align="center">
