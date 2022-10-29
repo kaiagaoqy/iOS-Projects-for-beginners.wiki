@@ -121,7 +121,7 @@ To solve that problem, we need to combine the "done" property with items themsel
 When talking about how to persist data, here are two ways: save data to user default database or a self-created database, eg. SQLite, Realm
 
 ## UserDefaults
-Save data to user defaults as a `.plist` file in a format "Key-Type-Value"
+Save standard data to user defaults as a `.plist` file in a format "Key-Type-Value"
 - Attention
  * User defaults is not a database!! It must load ALL DATA synchronically even if you only want to look for any SMALL data
  * It is not Flexible!! and only support very limited cases!!! ( As the example to save custom object mentioned above)
@@ -178,6 +178,61 @@ UserDefaults is a singleton object so that we always save data to the same file 
 ```swift
 let defaults = UserDefaults.standard
 ```
+
+### NSCoder: A custom UserDefaults
+Use NSCoder to save custom object to a `.plist` file.
+
+We can use the statement below to find the latest `.plist` file
+``` swift
+print(NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).last! as String)
+```
+> /Users/kaiagao/Library/Developer/CoreSimulator/Devices/xxxxx/data/Containers/Data/Application/xxxxxx/Document
+
+- Tips: To go to the hidden file "Library", we can open Finder --> click 'Go' --> hold "option" to show "library"
+
+1. Let `class` whose object we want to save conform to the `Codable` protocol.
+#### Create custom `.plist`
+```swift
+let dataFilePath = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first?.appendingPathComponent("Item.plist")
+```
+#### Encoding data
+1. Encode the requested date into property list then save it to a given file path
+
+- Tips: `encoder.encode` will throw an error if the program fail to encode the data. So it must be included in a `do-catch` structure
+
+2. 
+```swift
+            let encoder = PropertyListEncoder()
+            do{
+                let data = try encoder.encode(self.itemArray) // return an encoded value
+                try data.write(to: self.dataFilePath!) // write encoded value to requested file path
+            } catch{
+                print("Error encoding item array, \(error)")
+            }
+```
+
+<p align="center">
+<img width="619" alt="encoding_NSencoder" src="https://user-images.githubusercontent.com/112206446/198848034-4310448a-4b39-467b-b4a4-ffa167781ea9.png">
+</p>
+
+#### Decoding data
+Decode data from a property list using a requested format
+
+It is a better way than hard-coded input because it loads up prestored data( works more like a database!)
+```swift
+    func loadItems(){
+        if let data = try? Data(contentsOf: dataFilePath!){
+            let decoder = PropertyListDecoder()
+            do{
+                // decode data from a property list using a requested format
+                itemArray = try decoder.decode([Item].self, from: data) // use ".self" to reference the type object instead of only a type name if we are not specifying object
+            }catch{
+                print("Error decoding plist, \(error)")
+            }
+        }
+    }
+```
+
 ### Reference
 [Language Guide for UserDefaults](https://developer.apple.com/documentation/foundation/userdefaults)
 [Pros and Cons of UserDefaults](https://stackoverflow.com/questions/137975/what-are-drawbacks-or-disadvantages-of-singleton-pattern)
