@@ -110,8 +110,9 @@ UserDefaults is a singleton object so that we always save data to the same file 
 ```swift
 let defaults = UserDefaults.standard
 ```
-
-
+### Reference
+[Language Guide for UserDefaults](https://developer.apple.com/documentation/foundation/userdefaults)
+[Pros and Cons of UserDefaults](https://stackoverflow.com/questions/137975/what-are-drawbacks-or-disadvantages-of-singleton-pattern)
 
 ## SQLite
 
