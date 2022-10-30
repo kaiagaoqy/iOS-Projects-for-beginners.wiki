@@ -244,7 +244,7 @@ SQLite is the default persistent container for core data
 - columns: Attribute
 - rows: NSmanagedObject defined in Item+CoreDataClass.swift automatically
 <p align="center">
-<img width="504" alt="Core Data vs others" src="https://user-images.githubusercontent.com/112206446/198852886-92091013-d662-4fcd-b09b-44858017ce5f.png">
+<img width="304" alt="Core Data vs others" src="https://user-images.githubusercontent.com/112206446/198852886-92091013-d662-4fcd-b09b-44858017ce5f.png">
 <img width="404" alt="Core Data flow" src="https://user-images.githubusercontent.com/112206446/198853097-9b6f55c0-1dbe-40ab-a75f-9f209a194523.png">
 </p>
 
@@ -255,8 +255,53 @@ SQLite is the default persistent container for core data
 </p>
 
 ### CRUD
+Remember to save items to persistent container whenever values of attributes change
+```swift
+let context = (UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext // go to delegate to grab persistent container
+```
 #### Create
 
+```swift
+    func saveItems(){
+        
+        do{
+            try context.save() // save to container
+        } catch{
+            print("Error saving context, \(error)")
+        }
+        tableView.reloadData()
+    }
 
+    var itemArray = [Item]() // an array stroes Item objects
+    // Append the item into itemArray
+    let newItem = Item(context: self.context)
+    newItem.title = textField.text!
+    newItem.done = false // must be initiate if set as "required"
+    self.itemArray.append(newItem) // specify it as TodoListViewController.itemArray
+            
+    self.saveItems()
+```
+
+#### Read
+
+``` swift    
+    func loadItems(){
+        let request : NSFetchRequest<Item> = Item.fetchRequest()
+        do{
+            itemArray = try context.fetch(request) // load up to container
+        } catch{
+            print("Error fetching context, \(error)")
+        }
+    }
+```
+
+#### Update
+Change the value then save to persistent container
+#### Destroy
+```swift
+         context.delete(itemArray[indexPath.row]) // 1. remove the data from context
+         itemArray.remove(at: indexPath.row)  // 2. remove the item from itemArray to load up table view data source
+         self.saveItems() // 3. update to persistant container
+```
 
 ## Realm
