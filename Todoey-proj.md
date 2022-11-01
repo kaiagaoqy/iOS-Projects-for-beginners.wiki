@@ -425,17 +425,16 @@ if let data = try? NSData(contentsOfURL: URL, options: []) {
 cd Documents/Todoey-iOS13; pod init; open Podfile -a Xcode
 ```
 2. Add framework of `swift` to pod
->
-# Uncomment the next line to define a global platform for your project
- platform :ios, '9.0'
+>\# Uncomment the next line to define a global platform for your project          
+>  platform :ios, '9.0'
 
-target 'Todoey' do
-  # Comment the next line if you don't want to use dynamic frameworks
-  use_frameworks!
+> target 'Todoey' do.        
+>   \# Comment the next line if you don't want to use dynamic frameworks        
+>   use_frameworks!       
 
-  # Pods for Todoey
-pod 'RealmSwift'
-end
+>   \# Pods for Todoey       
+> pod 'RealmSwift'       
+> end
 
 3. install realmSwift
 ``` bash
@@ -450,4 +449,105 @@ pod install
 
 >If you are facing the error “Framework Not Found”, follow https://developer.apple.com/forums/thread/660864 for instruction. 
 Remove arm64 from the setting, run the app, add arm64 back, and run it again. The problem should be fixed.
+
+5. import `RealmSwift` in APPdelegate file and create "data.swift" file[for test]
+- APPdelegate
+``` swift
+         func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        // Get called when your app gets loaded up, so it's does not matter whether the rest of your code would crash
+        // Called before the viewDidLoad function inside the first view controller
+        // FYI, viewDidLoad() happens after loading the view
+        
+        let data = Data()
+        data.name = "Kaia"
+        data.age = 12
+        
+        do{
+            let realm = try Realm()
+            try realm.write{ //both can throw!
+                realm.add(data)
+            }
+        }
+        catch{
+            print("Error initialising realm \(error)")
+        }
+        return true
+    }
+```
+
+- data.swift
+```swift
+import RealmSwift
+
+class Data: Object{
+    @objc dynamic var name: String = "" //dynamically update the value in database while the app is running , which is a concept comes from objective-c
+    @objc dynamic var age: Int = 0
+}
+```
+
+6. find Realm Database
+```swift
+print(Realm.Configuration.defaultConfiguration.fileURL)
+```
+
+- then hit `command+shift+G` and paste the url
+- download `swift browser` from App Store or [swift studio](https://studio-releases.realm.io/latest/download/mac-dmg) if you are with M1-chip to view the data
+
+!! Remember to delete your `datamodel` for core data to avoid "redeclaration error" for Realm
+<img width="395" alt="realm_category" src="https://user-images.githubusercontent.com/112206446/199217401-121cf170-fb06-4572-bad3-89a89d3e6387.png">
+<img width="393" alt="realm_items" src="https://user-images.githubusercontent.com/112206446/199217402-f04ec383-1058-4b6a-b1d5-12fe7ede2c54.png">
+
+### CRUD
+[realm document](https://www.mongodb.com/docs/realm/sdk/swift/crud/create/)
+#### Create
+```swift
+            let newCategory = Category()
+            newCategory.name = textField.text!
+
+            self.saveCategories(category:newCategory)
+            
+            // Reload the data to show new items
+            self.tableView.reloadData()
+```
+#### Read
+```swift
+    func loadCategories(){
+        categories = realm.objects(Category.self) // load in all categories
+        tableView.reloadData()
+    }
+```
+#### Save
+```swift
+func saveCategories(category: Category){
+        do{
+            try realm.write{
+                realm.add(category)
+            }
+        }catch{
+            print("Saving Categories error: \(error)")
+        }
+        
+        tableView.reloadData() // reload data from container to current table view because of newly stored data
+    }
+    
+```
+
+#### Update
+Same as the "Save"
+
+#### Damage
+```swift
+      do{
+            try realm.write{
+                realm.delete(category)
+            }
+        }catch{
+            print("Saving Categories error: \(error)")
+        }
+```
+
+### Query data
+```swift
+todoItems = todoItems?.filter("title CONTAINS[cd] %@", searchBar.text!).sorted(byKeyPath:"dateCreated",ascending: true)
+```
 
