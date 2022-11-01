@@ -337,7 +337,27 @@ extension TodoListViewController: UISearchBarDelegate{
         }
     }
 ```
+#### Why multi-tread?
+If we use only one thread, we will freeze up our app or current task, view, etc when we are processing other tasks. Then go back to current task after completing other tasks.
 
+It is not efficient at all! For example, what if our app have many functions and pages interacting with both users and database?
+
+So, we use multi-tread instead.
+
+which means, our user interface(background thread) is not going to freeze up while we are waiting for a process to complete. 
+1. Only one `main thread`
+2. Process tasks on `background threads`
+3. Deliver data back so that we can update the user interface using the `main thread`
+
+
+- Use dispatch to manage execution of each thread
+  1. grab the main thread
+  2. Schedules a block asynchronously: **after current runloop finishes**, go back to the main thread and running codes in the clause **in the foreground** to relinquish current status of search bar
+```swift
+DispatchQueue.main.async {
+                searchBar.resignFirstResponder()
+            }
+```
 
 ### Try, Try?, Try!
 ##### try
