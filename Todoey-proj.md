@@ -5,6 +5,7 @@ Use Todoey to learn:
 4. [Intro to UserDefaults](#UserDefaults)
 5. [SQLite in Swift (Core Data)](#SQLite)
 6. [Realm in Swift](#Realm)
+7. [Swipe to Delete](#Swipe)
 
 ****
 ## TableVC
@@ -550,4 +551,50 @@ Same as the "Save"
 ```swift
 todoItems = todoItems?.filter("title CONTAINS[cd] %@", searchBar.text!).sorted(byKeyPath:"dateCreated",ascending: true)
 ```
+
+
+## Swipe
+- [SwipeCellKit Documentation on Github](https://github.com/SwipeCellKit/SwipeCellKit)
+- [Link to trash icon](https://github.com/SwipeCellKit/SwipeCellKit/blob/develop/Example/MailExample/Assets.xcassets/Trash.imageset/Trash%20Icon.png) from SwipeCellKit's example
+1. install SwipeCellKit and Add icons
+> pod 'SwipeCellKit'
+
+2. change custom class from "UITableViewCell" to "SwipeTableViewCell" in StoryBoard
+<img width="574" alt="SwipeTableViewCell" src="https://user-images.githubusercontent.com/112206446/199221963-fcaa75ff-76f5-472d-9f2f-30f87fa86f0e.png">
+
+3. Adjust row height for cells
+```swift
+override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        loadCategories() //load all Categories
+        tableView.rowHeight = 80.0
+        
+    
+    }
+```
+
+### Inheriting from SwipeTableViewController
+Put reusable codes in a View Controller.swift which conforms to `UITableViewController`
+
+Advantages:    
+
+- No need to import SwipeKit in every script
+- Override functions in superclass to specialize its own features
+
+1. Create a class with `Cocoa Touch Class`
+2. let the class conforms to necessary protocols
+```swift
+import UIKit
+import SwipeCellKit
+
+class SwipeTableViewController: UITableViewController,SwipeTableViewCellDelegate {
+override func viewDidLoad() {
+        super.viewDidLoad()
+    }
+}
+```
+3. Put Reusable codes in here
+See more details in
+
 
