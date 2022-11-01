@@ -3,7 +3,7 @@ Use Todoey to learn:
 2. [Pop up and alert](#Alert)
 3. [Intro to AppDelegate.swift](#AppDelegate)
 4. [Intro to UserDefaults](#UserDefaults)
-5. [SQLite in Swift](#SQLite)
+5. [SQLite in Swift (Core Data)](#SQLite)
 6. [Realm in Swift](#Realm)
 
 ****
@@ -303,5 +303,48 @@ Change the value then save to persistent container
          itemArray.remove(at: indexPath.row)  // 2. remove the item from itemArray to load up table view data source
          self.saveItems() // 3. update to persistant container
 ```
+
+### NSPredicate
+- Please be familiar with those `String` comparisons
+[NSPredicate Cheatsheet](https://academy.realm.io/posts/nspredicate-cheatsheet/)
+[Mattt Thompson on NSPredicate](https://nshipster.com/nspredicate/)
+
+### Try, Try?, Try!
+##### try
+The `try` keyword is used to indicate that a method can throw an error. To catch and handle an error, the throwing method call needs to be wrapped in a `do-catch` statement.
+
+Throw errors in `do` clause, and handle errors in `catch` clause
+``` swift
+do {
+    // Initialize Data With Contents of URL
+    let data = try NSData(contentsOfURL: URL, options: [])
+
+    ...
+
+} catch {
+    // Error Handling
+    ...
+}
+```
+##### try!
+BETTER NOT USE!!!
+
+- error propagation is disabled.
+This means that, if an error does get thrown, your application crashes as the result of a runtime error
+##### try?
+If the operation fails, the method returns an optional without a value. If the operation succeeds, the optional contains a value.
+
+For example:   
+
+An optional is returned and, if successful, its value bound to the data constant.
+``` swift
+if let data = try? NSData(contentsOfURL: URL, options: []) {
+    print("Data Loaded")
+} else {
+    print("Unable to Load Data")
+}
+```
+### Reference
+[Try, Try?, Try!](https://cocoacasts.com/what-is-the-difference-between-try-try-and-try)
 
 ## Realm
