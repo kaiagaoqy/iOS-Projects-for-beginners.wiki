@@ -1,5 +1,5 @@
 Use BMI Calculator to learn:
-1. Optional Value(#OPtionalValue)
+1. Optional Value(#OptionalValue)
 ****
 
 
