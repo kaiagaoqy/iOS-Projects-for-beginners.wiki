@@ -309,10 +309,48 @@ Change the value then save to persistent container
 [NSPredicate Cheatsheet](https://academy.realm.io/posts/nspredicate-cheatsheet/)
 [Mattt Thompson on NSPredicate](https://nshipster.com/nspredicate/)
 
+``` swift
+// use extension keyword to split functions
+extension TodoListViewController: UISearchBarDelegate{
+    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+        let request : NSFetchRequest<Item> = Item.fetchRequest() //search criteria used to retrieve data from a persistent store.
+        // print(searchBar.text!)
+        
+        request.predicate = NSPredicate(format: "title CONTAINS %@", searchBar.text!) // How we want to query our database -->  logical conditions for constraining a search for a fetch
+        let sortDescriptor = NSSortDescriptor(key: "title", ascending: true) // order a collection of items according to the "title" property
+        request.sortDescriptors = [sortDescriptor] // an array of descriptor to sort the items
+        loadItems(with: request)
+
+        
+        tableView.reloadData() // reload data satisfying the fetch request’s critieria.
+        
+    }
+    
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        if searchBar.text?.count == 0{
+            loadItems()
+            
+            DispatchQueue.main.async {
+                searchBar.resignFirstResponder()
+            }
+            
+        }
+    }
+```
+
+
 ### Try, Try?, Try!
 ##### try
 The `try` keyword is used to indicate that a method can throw an error. To catch and handle an error, the throwing method call needs to be wrapped in a `do-catch` statement.
-
+```swift
+func loadItems(with request:NSFetchRequest<Item> = Item.fetchRequest()){ // set a default value
+        do{
+            itemArray = try context.fetch(request) // load up to container
+        } catch{
+            print("Error fetching context, \(error)")
+        }
+    }
+```
 Throw errors in `do` clause, and handle errors in `catch` clause
 ``` swift
 do {
