@@ -305,23 +305,22 @@ Change the value then save to persistent container
 ```
 
 ### NSPredicate
+- `NSFetchRequest`: Search criteria used to retrieve data from a persistent store.
+- `NSPredicate`: Logical conditions for constraining a search for a fetch
 - Please be familiar with those `String` comparisons
-[NSPredicate Cheatsheet](https://academy.realm.io/posts/nspredicate-cheatsheet/)
-[Mattt Thompson on NSPredicate](https://nshipster.com/nspredicate/)
+ - [NSPredicate Cheatsheet](https://academy.realm.io/posts/nspredicate-cheatsheet/)
+ - [Mattt Thompson on NSPredicate](https://nshipster.com/nspredicate/)
 
 ``` swift
 // use extension keyword to split functions
 extension TodoListViewController: UISearchBarDelegate{
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
         let request : NSFetchRequest<Item> = Item.fetchRequest() //search criteria used to retrieve data from a persistent store.
-        // print(searchBar.text!)
-        
+
         request.predicate = NSPredicate(format: "title CONTAINS %@", searchBar.text!) // How we want to query our database -->  logical conditions for constraining a search for a fetch
         let sortDescriptor = NSSortDescriptor(key: "title", ascending: true) // order a collection of items according to the "title" property
         request.sortDescriptors = [sortDescriptor] // an array of descriptor to sort the items
         loadItems(with: request)
-
-        
         tableView.reloadData() // reload data satisfying the fetch request’s critieria.
         
     }
@@ -336,6 +335,19 @@ extension TodoListViewController: UISearchBarDelegate{
             
         }
     }
+```
+- Use Compound Predicate to bind more than one predicate to one request
+or the newer predicate would overwrite the old one
+```swift
+let categoryPredicate = NSPredicate(format: "parentCategory.name MATCHES %@", selectedCategory!.name!)
+//        request.predicate = predicte
+        // Use compound predicate to avoid overwriting predicate for a request
+        if let additionPredicate = predicate{
+            request.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [additionPredicate,categoryPredicate])
+        }
+        else{
+            request.predicate = categoryPredicate
+        }
 ```
 #### Why multi-tread?
 If we use only one thread, we will freeze up our app or current task, view, etc when we are processing other tasks. Then go back to current task after completing other tasks.
