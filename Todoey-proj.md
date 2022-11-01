@@ -6,6 +6,7 @@ Use Todoey to learn:
 5. [SQLite in Swift (Core Data)](#SQLite)
 6. [Realm in Swift](#Realm)
 7. [Swipe to Delete](#Swipe)
+8. [Color Framework Chameleon](#Chameleon)
 
 ****
 ## TableVC
@@ -598,3 +599,33 @@ override func viewDidLoad() {
 See more details in
 
 
+## Chameleon
+[Swift 5 compatible Chameleon repo](https://github.com/wowansm/Chameleon/tree/swift5)
+
+### Install 
+I use SSH instead of html
+
+``` bash
+pod 'ChameleonFramework/Swift', :git => 'git@github.com:wowansm/Chameleon.git', :branch => 'swift5'
+```
+### Assign random color
+```swift
+override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        // user super class to create cell
+        let cell = super.tableView(tableView,cellForRowAt:indexPath)
+        let currentCategory = categories?[indexPath.row]
+        cell.textLabel?.text = currentCategory?.name ?? "No Category added"
+        cell.backgroundColor = UIColor(hexString: currentCategory?.color ?? "1D98F6")
+        return cell
+    }
+```
+
+### Create gradient flow cells
+Change the color based on the number of its row
+
+```swift
+            if let color = UIColor(hexString: selectedCategory!.color)?.darken(byPercentage: CGFloat(indexPath.row)/CGFloat(todoItems!.count)){ // Can not be whole/whole --> whole number = 0
+                cell.backgroundColor = color
+                cell.textLabel?.textColor = ContrastColorOf(color, returnFlat: true)
+            }
+```
