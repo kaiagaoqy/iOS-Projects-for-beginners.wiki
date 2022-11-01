@@ -418,3 +418,36 @@ if let data = try? NSData(contentsOfURL: URL, options: []) {
 [Try, Try?, Try!](https://cocoacasts.com/what-is-the-difference-between-try-try-and-try)
 
 ## Realm
+
+### Setup Realm
+1. create a `Podfile` in your target project
+``` bash
+cd Documents/Todoey-iOS13; pod init; open Podfile -a Xcode
+```
+2. Add framework of `swift` to pod
+>
+# Uncomment the next line to define a global platform for your project
+ platform :ios, '9.0'
+
+target 'Todoey' do
+  # Comment the next line if you don't want to use dynamic frameworks
+  use_frameworks!
+
+  # Pods for Todoey
+pod 'RealmSwift'
+end
+
+3. install realmSwift
+``` bash
+pod install
+```
+<p align="center">
+<img width="474" alt="install RealmSwift" src="https://user-images.githubusercontent.com/112206446/199189106-17ebee0a-56f3-4ef8-8c12-96d2d1b2bc2f.png">
+</p>
+4. Open the `workspace`file
+- not the `.xcodeproject` file in blue background, but the one in white background!
+- Build the project
+
+>If you are facing the error “Framework Not Found”, follow https://developer.apple.com/forums/thread/660864 for instruction. 
+Remove arm64 from the setting, run the app, add arm64 back, and run it again. The problem should be fixed.
+
