@@ -45,15 +45,46 @@ class SomeClass: SomeSuperclass, FirstProtocol, AnotherProtocol {
 delegation, an [object](https://en.wikipedia.org/wiki/Object_(computer_science)) handles a request by delegating to a second object (the delegate). The delegate is a [helper object](https://en.wikipedia.org/wiki/Helper_object), but with the original context. With language-level support for delegation, this is done implicitly by having [self](https://en.wikipedia.org/wiki/Self_(computer_science)) in the delegate refer to the original (sending) object, not the delegate (receiving object). In the delegate pattern, this is instead accomplished by explicitly passing the original object to the delegate, as an argument to a method.[[1]](https://en.wikipedia.org/wiki/Delegation_pattern#cite_note-1) Note that "delegation" is often used loosely to refer to the distinct concept of [forwarding](https://en.wikipedia.org/wiki/Forwarding_(object-oriented_programming)), where the sending object simply uses the corresponding member on the receiving object, evaluated in the context of the receiving object, not the original object.
 
 Note that this article uses "sending object/receiving object" for the two objects, rather than "receiving object/delegate", emphasizing which objects send and receive the delegation call, not the original call.
-### when to use delegation pattern
+### when to use the delegation pattern
 Use the delegation pattern when:
 
 - you need to reduce the coupling of methods to their class
 - you have components that behave identically, but realize that this situation can change in the future.
 
-**Generally spoken: use delegation as alternative to inheritance.**
+**Generally spoken: use delegation as an alternative to inheritance.**
 
-Inheritance is a good strategy, when a close relationship exist in between parent and child object, however, inheritance couples objects very closely. Often, delegation is the more flexible way to express a relationship between classes.
+Inheritance is a good strategy when a close relationship exists between parent and child objects, however, inheritance couples objects very closely. Often, delegation is the more flexible way to express a relationship between classes.
+
+**It works like polymorphism to call a specific datatype's instance's delegated function.**
+For example:
+``` swift
+// Delegate
+protocol AnimalDelegate{
+  func Shout(sound:String)
+}
+
+class Cat{
+ let mySound = "meow"
+ var delegate: AnimalDelegate
+ delegate.Shout(mySound)
+}
+
+class Dog{
+ let mySound = "wong"
+ var delegate: AnimalDelegate
+ delegate.Shout(mySound)
+}
+
+// define specific delegation pattern
+class animalHouseVC: AnimalDelegate{
+   let cat = Cat()
+   cat.delegate = self
+   func Shout(sound:String){
+      print("animalHouseVC shout as \(sound)")
+}
+}
+
+```
 
 ### How to use delegation pattern
 ![why delegate design pattern](https://user-images.githubusercontent.com/112206446/198497348-54dbbf5e-ca8f-450e-9fbe-95fb0329ea41.PNG)
